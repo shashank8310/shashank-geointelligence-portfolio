@@ -4,8 +4,9 @@ export function updatePageMetadata(
 ): () => void {
   const previousTitle = document.title
   const siteUrl = import.meta.env.VITE_SITE_URL?.trim()
+  const canonicalPath = window.location.pathname.replace(/\/+$/, '') || '/'
   const canonicalUrl = siteUrl
-    ? new URL(window.location.pathname, `${siteUrl.replace(/\/+$/, '')}/`).href
+    ? new URL(canonicalPath, `${siteUrl.replace(/\/+$/, '')}/`).href
     : undefined
   const metadata = [
     {

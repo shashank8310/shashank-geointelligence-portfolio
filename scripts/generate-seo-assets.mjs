@@ -1,14 +1,30 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { loadEnv } from 'vite'
 
 const outputDirectory = resolve('dist')
-const siteUrlValue = process.env.VITE_SITE_URL?.trim()
-const routes = [
-  '/',
-  '/projects',
-  '/projects/mysuru-ndvi-change-detection',
-  '/projects/mysuru-multi-index-satellite-analysis',
-]
+const projectCaseStudiesPath = resolve('src/data/projectCaseStudies.ts')
+const projectCaseStudiesSource = await readFile(projectCaseStudiesPath, 'utf8')
+const projectSlugs = [
+  ...projectCaseStudiesSource.matchAll(
+    /^[ \t]+slug:[ \t]*(['"])([^'"]+)\1,?[ \t]*$/gm,
+  ),
+].map(([, , slug]) => slug)
+
+if (projectSlugs.length === 0) {
+  throw new Error('No project case-study slugs were found for the sitemap.')
+}
+
+if (new Set(projectSlugs).size !== projectSlugs.length) {
+  throw new Error('Project case-study slugs must be unique.')
+}
+
+if (projectSlugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+  throw new Error('Project case-study slugs must be URL-safe lowercase slugs.')
+}
+
+const routes = ['/', '/projects', ...projectSlugs.map((slug) => `/projects/${slug}`)]
+const siteUrlValue = loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_URL?.trim()
 
 function escapeXml(value) {
   return value

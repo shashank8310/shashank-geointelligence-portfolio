@@ -182,7 +182,7 @@ i18n.use(initReactI18next).init({
           eyebrow: 'PROJECT ARCHIVE',
           title: 'Geospatial work, verified at source.',
           description:
-            'Public repositories are fetched from GitHub. Open a case study for the methods and evidence documented in its repository.',
+            'Browse Shashank Hattalageri’s public GIS and remote-sensing projects. Open verified geospatial case studies for documented methods, datasets, and evidence.',
           githubProfile: 'GitHub profile',
           loading: 'Loading public GitHub repositories…',
           loadError: 'Projects could not be loaded',
@@ -460,7 +460,7 @@ i18n.use(initReactI18next).init({
           eyebrow: 'ಯೋಜನೆಗಳ ಸಂಗ್ರಹ',
           title: 'ಮೂಲಗಳಲ್ಲಿ ಪರಿಶೀಲಿಸಿದ ಭೂಸ್ಥಳಿಕ ಕೆಲಸ.',
           description:
-            'ಸಾರ್ವಜನಿಕ ರೆಪೊಸಿಟರಿಗಳನ್ನು GitHub‌ನಿಂದ ಪಡೆಯಲಾಗುತ್ತದೆ. ಅದರ ವಿಧಾನಗಳು ಮತ್ತು ಸಾಕ್ಷ್ಯಗಳನ್ನು ನೋಡಲು ಯೋಜನಾ ಅಧ್ಯಯನ ತೆರೆಯಿರಿ.',
+            'Shashank Hattalageri ಅವರ ಸಾರ್ವಜನಿಕ GIS ಮತ್ತು ದೂರಸಂವೇದನೆ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ. ವಿಧಾನಗಳು, ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಸಾಕ್ಷ್ಯಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿದ ಭೂಸ್ಥಳಿಕ ಯೋಜನಾ ಅಧ್ಯಯನಗಳನ್ನು ತೆರೆಯಿರಿ.',
           githubProfile: 'GitHub ಪ್ರೊಫೈಲ್',
           loading: 'ಸಾರ್ವಜನಿಕ GitHub ರೆಪೊಸಿಟರಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…',
           loadError: 'ಯೋಜನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
@@ -739,7 +739,7 @@ i18n.use(initReactI18next).init({
           eyebrow: 'प्रोजेक्ट संग्रह',
           title: 'स्रोत से सत्यापित भू-स्थानिक कार्य।',
           description:
-            'सार्वजनिक रिपॉज़िटरी GitHub से प्राप्त की जाती हैं। उनके तरीकों और साक्ष्यों के लिए केस स्टडी खोलें।',
+            'Shashank Hattalageri के सार्वजनिक GIS और रिमोट सेंसिंग प्रोजेक्ट देखें। तरीकों, डेटासेट और साक्ष्यों के लिए सत्यापित भू-स्थानिक केस स्टडी खोलें।',
           githubProfile: 'GitHub प्रोफ़ाइल',
           loading: 'सार्वजनिक GitHub रिपॉज़िटरी लोड हो रही हैं…',
           loadError: 'प्रोजेक्ट लोड नहीं हो सके',

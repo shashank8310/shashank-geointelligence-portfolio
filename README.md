@@ -35,20 +35,24 @@ variable to `22.12.0` if the build image does not honor `.nvmrc`.
 
 ### Environment variables
 
-Set this variable in Cloudflare Pages under **Settings → Environment variables**
-for both production and preview builds:
+The canonical production origin is
+`https://shashank-geointelligence-portfolio.pages.dev`. It is configured in
+`.env.production` for production builds and `.env.example` for local setup.
+The SEO generator reads Vite's production environment files and uses this
+origin to generate canonical URLs, Open Graph/Twitter URLs, `robots.txt`, and
+`sitemap.xml`.
+
+Set the same value in Cloudflare Pages under **Settings → Environment
+variables** for both production and preview builds:
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `VITE_SITE_URL` | Before production SEO is enabled | The actual HTTPS Pages URL or custom domain, with no trailing path. Used to generate canonical URLs, Open Graph URLs, `robots.txt` sitemap reference, and `sitemap.xml`. Do not use a guessed domain. |
+| `VITE_SITE_URL` | Yes for production SEO | `https://shashank-geointelligence-portfolio.pages.dev` (HTTPS origin only; no path or trailing slash). |
 | `VITE_RESUME_PDF_PATH` | No | Optional path override for the bundled resume PDF. Defaults to `/resume/Shashank_Hattalageri_Resume.pdf`, served from `public/resume/Shashank_Hattalageri_Resume.pdf`. |
 
-The build succeeds if `VITE_SITE_URL` is unset, but it deliberately omits
-`sitemap.xml` and canonical URLs rather than emitting invalid or invented ones.
-Once Cloudflare assigns the project's `*.pages.dev` URL, configure that actual
-HTTPS URL as `VITE_SITE_URL` and trigger a new build. Copy `.env.example` to
-`.env.local` for local work and set the same variable there when testing
-production SEO output.
+The build validates `VITE_SITE_URL` and emits the sitemap and canonical metadata
+for this production origin. Copy `.env.example` to `.env.local` for local work;
+the `.env.local` file is ignored by Git.
 
 ### GitHub connection and build
 
@@ -57,11 +61,12 @@ production SEO output.
 3. Choose the production branch used by that repository.
 4. Select the Vite preset and confirm `/`, `npm run build`, and `dist` as the
    root, build command, and output directory.
-5. Add `NODE_VERSION=22.12.0`. Add `VITE_SITE_URL` after Cloudflare displays the
-   real Pages URL; use the assigned HTTPS URL, not a placeholder.
+5. Add `NODE_VERSION=22.12.0` and set
+   `VITE_SITE_URL=https://shashank-geointelligence-portfolio.pages.dev` for
+   production and preview builds.
 6. Save and allow Cloudflare to build the selected branch. This repository's
-   build produces the app, SPA fallback, security headers, and—when
-   `VITE_SITE_URL` is configured—canonical metadata, `robots.txt`, and sitemap.
+   build produces the app, SPA fallback, security headers, canonical metadata,
+   `robots.txt`, and sitemap.
 
 The `public/_redirects` rule rewrites unknown paths to `index.html` with a 200
 status so React Router can resolve routes on direct navigation and refresh.
@@ -76,10 +81,10 @@ Leaflet and Cesium remain lazily loaded as before.
 
 ### Future custom domain
 
-When you choose a domain, add it from the Pages project's **Custom domains**
-panel and follow Cloudflare's DNS and certificate instructions. Then update
-`VITE_SITE_URL` to the chosen canonical HTTPS domain and rebuild. No production
-domain is assumed or configured in this repository.
+If you add a custom domain later, add it from the Pages project's **Custom
+domains** panel and follow Cloudflare's DNS and certificate instructions. Then
+update `VITE_SITE_URL` in `.env.production`, `.env.example`, and Cloudflare's
+environment settings to the chosen canonical HTTPS origin, and rebuild.
 
 Deployment itself is a separate step and has not been performed.
 

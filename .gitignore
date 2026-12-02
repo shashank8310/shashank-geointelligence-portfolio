@@ -16,6 +16,7 @@ dist-ssr
 .env.*.local
 .env.*
 !.env.example
+!.env.production
 
 # Credentials and private keys
 credentials/

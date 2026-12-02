@@ -12,8 +12,8 @@ function HomePage() {
   useEffect(
     () =>
       updatePageMetadata(
-        'Shashank Hattalageri | Geospatial Solutions',
-        'Shashank Hattalageri is a GIS and Remote Sensing student building intelligent geospatial solutions in Gadag, Karnataka.',
+        'Shashank Hattalageri | Aspiring GIS Developer and GIS Analyst',
+        'Geo-Informatics student Shashank Hattalageri shares academic and internship projects in GIS, Remote Sensing and Geospatial Development while building toward GIS Developer and GIS Analyst roles.',
       ),
     [],
   )
