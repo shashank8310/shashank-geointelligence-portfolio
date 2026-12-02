@@ -1,0 +1,100 @@
+# Shashank Geointelligence Portfolio
+
+A responsive GIS and remote-sensing portfolio built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
+
+## Development
+
+```sh
+npm install
+npm run dev
+```
+
+## Validation
+
+```sh
+npm run lint
+npm run build
+```
+
+## Cloudflare Pages
+
+The project is a Vite single-page application. Connect the GitHub repository
+containing this project to Cloudflare Pages and use these build settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Vite |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node.js | `22.12.0` or newer in the Node 22 line |
+
+The root `.nvmrc` pins Node 22.12.0, which meets Vite 8's `^20.19.0 || >=22.12.0`
+engine requirement. In Cloudflare Pages, set the `NODE_VERSION` build environment
+variable to `22.12.0` if the build image does not honor `.nvmrc`.
+
+### Environment variables
+
+Set this variable in Cloudflare Pages under **Settings → Environment variables**
+for both production and preview builds:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `VITE_SITE_URL` | Before production SEO is enabled | The actual HTTPS Pages URL or custom domain, with no trailing path. Used to generate canonical URLs, Open Graph URLs, `robots.txt` sitemap reference, and `sitemap.xml`. Do not use a guessed domain. |
+| `VITE_RESUME_PDF_PATH` | No | Leave unset until the real resume PDF is supplied. The disabled placeholder remains visible otherwise. |
+
+The build succeeds if `VITE_SITE_URL` is unset, but it deliberately omits
+`sitemap.xml` and canonical URLs rather than emitting invalid or invented ones.
+Once Cloudflare assigns the project's `*.pages.dev` URL, configure that actual
+HTTPS URL as `VITE_SITE_URL` and trigger a new build. Copy `.env.example` to
+`.env.local` for local work and set the same variable there when testing
+production SEO output.
+
+### GitHub connection and build
+
+1. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
+2. Authorize GitHub and select the repository containing this portfolio.
+3. Choose the production branch used by that repository.
+4. Select the Vite preset and confirm `/`, `npm run build`, and `dist` as the
+   root, build command, and output directory.
+5. Add `NODE_VERSION=22.12.0`. Add `VITE_SITE_URL` after Cloudflare displays the
+   real Pages URL; use the assigned HTTPS URL, not a placeholder.
+6. Save and allow Cloudflare to build the selected branch. This repository's
+   build produces the app, SPA fallback, security headers, and—when
+   `VITE_SITE_URL` is configured—canonical metadata, `robots.txt`, and sitemap.
+
+The `public/_redirects` rule rewrites unknown paths to `index.html` with a 200
+status so React Router can resolve routes on direct navigation and refresh.
+`public/_headers` sets security headers and a CSP allowing only the existing
+GitHub API, OpenStreetMap tiles, NASA GIBS imagery, and raw GitHub demo media
+needed by the app. Cesium's current runtime also requires `'unsafe-eval'`;
+this is explicitly allowed in `script-src` so the 3D Earth continues to work.
+That directive reduces CSP's protection against script injection and should be
+removed only if Cesium is replaced or upgraded to a build that works without
+runtime evaluation. The policy also permits blob workers and WebAssembly.
+Leaflet and Cesium remain lazily loaded as before.
+
+### Future custom domain
+
+When you choose a domain, add it from the Pages project's **Custom domains**
+panel and follow Cloudflare's DNS and certificate instructions. Then update
+`VITE_SITE_URL` to the chosen canonical HTTPS domain and rebuild. No production
+domain is assumed or configured in this repository.
+
+Deployment itself is a separate step and has not been performed.
+
+## Routes
+
+- `/` — portfolio homepage
+- `/projects` — relevant GitHub projects
+- `/projects/:slug` — verified project case studies
+
+The project list uses GitHub's public API without an API key. Case-study pages are curated from the corresponding public repository READMEs and source files; unverified results are not presented as facts.
+
+## Resume PDF
+
+The portfolio does not include a resume PDF yet. To enable the preview and download, place the real resume under `public/` and set `VITE_RESUME_PDF_PATH` in `.env.local` to its site path (for example, `/resume/your-resume.pdf`). The homepage shows a clearly labeled placeholder until that setting is provided. Environment files are ignored by Git; do not commit real credentials.
+
+## Languages
+
+The interface supports English (default), Kannada, and Hindi. The selected language is saved in browser storage and remains active while navigating between routes.

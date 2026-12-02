@@ -1,0 +1,98 @@
+.leaflet-container {
+  background: #071426;
+  color: #e2e8f0;
+  font: inherit;
+}
+
+.leaflet-control-layers {
+  border-color: rgb(255 255 255 / 14%) !important;
+  background: #0a1a2e !important;
+  color: #e2e8f0 !important;
+}
+
+.leaflet-control-layers {
+  border-radius: 0.65rem;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 28%);
+}
+
+.leaflet-control-layers-separator {
+  border-top-color: rgb(255 255 255 / 12%);
+}
+
+.leaflet-control-layers label {
+  color: #cbd5e1;
+}
+
+.leaflet-control-layers a:hover {
+  color: #67e8f9 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgb(7 20 38 / 88%) !important;
+  color: #cbd5e1 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #67e8f9 !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: #0a1a2e;
+  color: #e2e8f0;
+}
+
+.leaflet-popup-content {
+  margin: 0.85rem 1rem;
+}
+
+.leaflet-popup-content a {
+  color: #67e8f9;
+}
+
+.leaflet-popup-close-button {
+  color: #cbd5e1 !important;
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: 2px solid #00d9ff;
+  outline-offset: 3px;
+}
+
+.project-location-marker {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.project-location-marker span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgb(0 217 255 / 55%);
+}
+
+.project-location-marker--mysuru span {
+  background: #00d9ff;
+}
+
+.project-location-marker--delhi span {
+  background: #1677ff;
+}
+
+.project-location-marker--gadag span {
+  background: #b9f5ff;
+}
+
+.leaflet-tooltip {
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: #0a1a2e;
+  color: #f8fafc;
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: #0a1a2e;
+}
