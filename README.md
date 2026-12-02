@@ -41,7 +41,7 @@ for both production and preview builds:
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `VITE_SITE_URL` | Before production SEO is enabled | The actual HTTPS Pages URL or custom domain, with no trailing path. Used to generate canonical URLs, Open Graph URLs, `robots.txt` sitemap reference, and `sitemap.xml`. Do not use a guessed domain. |
-| `VITE_RESUME_PDF_PATH` | No | Leave unset until the real resume PDF is supplied. The disabled placeholder remains visible otherwise. |
+| `VITE_RESUME_PDF_PATH` | No | Optional path override for the bundled resume PDF. Defaults to `/resume/Shashank_Hattalageri_Resume.pdf`, served from `public/resume/Shashank_Hattalageri_Resume.pdf`. |
 
 The build succeeds if `VITE_SITE_URL` is unset, but it deliberately omits
 `sitemap.xml` and canonical URLs rather than emitting invalid or invented ones.
@@ -93,7 +93,22 @@ The project list uses GitHub's public API without an API key. Case-study pages a
 
 ## Resume PDF
 
-The portfolio does not include a resume PDF yet. To enable the preview and download, place the real resume under `public/` and set `VITE_RESUME_PDF_PATH` in `.env.local` to its site path (for example, `/resume/your-resume.pdf`). The homepage shows a clearly labeled placeholder until that setting is provided. Environment files are ignored by Git; do not commit real credentials.
+The verified resume PDF is available at
+`public/resume/Shashank_Hattalageri_Resume.pdf` and is served at
+`/resume/Shashank_Hattalageri_Resume.pdf`. The homepage's existing Resume section
+embeds a PDF preview and provides actions to open the PDF in a new tab or
+download it. `VITE_RESUME_PDF_PATH` is optional and can override the default site
+path if the PDF is moved.
+
+## Certificates
+
+The Certifications section includes previews and view/download actions for
+these bundled certificate PDFs:
+
+- GraphGeo Certificate of Internship — `public/certificates/graphgeo-internship-certificate.pdf`
+- Esri — Getting Started with Spatial Analysis — `public/certificates/esri-spatial-analysis-certificate.pdf`
+
+Both PDFs are served from `/certificates/` using their matching filenames.
 
 ## Languages
 

@@ -26,10 +26,11 @@ export const skillGroups = [
 ] as const
 
 export const education = {
-  degree: 'B.Sc. Computer Science with Geo-Informatics',
-  institution: 'MGRDPR University',
+  degree: 'B.Sc. Computer Science with Geo-Informatics (Honours)',
+  institution: 'MGRDPR University, Gadag',
   location: 'Gadag, Karnataka',
   expectedGraduation: '2027',
+  currentAcademicScore: '77.9%',
 } as const
 
 export const internship = {

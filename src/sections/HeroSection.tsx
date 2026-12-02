@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, MapPin, Satellite } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { education } from '../data/portfolioProfile'
 import './HeroSection.css'
 
 function GlobeIllustration() {
@@ -187,7 +188,7 @@ function HeroSection() {
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/[0.08] pt-6">
             <div>
               <div className="text-lg font-semibold tracking-tight text-white">
-                2027
+                {education.expectedGraduation}
               </div>
               <div className="mt-1 text-xs text-slate-400">
                 {t('hero.expectedGraduation')}

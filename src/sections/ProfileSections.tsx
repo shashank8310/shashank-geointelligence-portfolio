@@ -184,7 +184,7 @@ function EducationExperienceSection() {
                   {t('credentials.educationLabel')}
                 </p>
                 <h3 id="education-title" className="text-xl font-semibold text-white">
-                  {t('education.degree')}
+                  {education.degree}
                 </h3>
               </div>
               <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-cyan-200/15 bg-cyan-200/[0.06] text-cyan-200">
@@ -199,6 +199,11 @@ function EducationExperienceSection() {
                 <CalendarDays aria-hidden="true" size={15} className="text-cyan-300" />
                 {t('credentials.expected', {
                   year: education.expectedGraduation,
+                })}
+              </span>
+              <span>
+                {t('education.currentScore', {
+                  score: education.currentAcademicScore,
                 })}
               </span>
               <span className="inline-flex items-center gap-2">

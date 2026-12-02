@@ -29,6 +29,7 @@ i18n.use(initReactI18next).init({
           education: 'Education',
           experience: 'Experience',
           resume: 'Resume',
+          certifications: 'Certifications',
           contact: 'Contact',
           language: 'Choose language',
           openMenu: 'Open section menu',
@@ -42,7 +43,7 @@ i18n.use(initReactI18next).init({
           line3: 'Geospatial',
           line4: 'Solutions',
           introduction:
-            'B.Sc. Computer Science with Geo-Informatics student exploring how GIS, satellite imagery and software can turn geographic data into practical insight.',
+            'B.Sc. Computer Science with Geo-Informatics (Honours) student exploring how GIS, satellite imagery and software can turn geographic data into practical insight.',
           disciplines:
             'GIS / Remote Sensing / Earth Observation / Geospatial Development',
           locationLabel: 'Location',
@@ -67,7 +68,7 @@ i18n.use(initReactI18next).init({
           description:
             'I’m studying computer science alongside geo-informatics, with a growing interest in the tools and analysis that make geospatial information useful.',
           paragraph1:
-            'I’m pursuing a B.Sc. in Computer Science with Geo-Informatics at MGRDPR University in Gadag, Karnataka, with graduation expected in 2027.',
+            'I’m pursuing a B.Sc. Computer Science with Geo-Informatics (Honours) at MGRDPR University, Gadag. My current academic score is 77.9%, and I expect to graduate in 2027.',
           paragraph2:
             'My interests include GIS, Remote Sensing, Earth Observation and Geospatial Development. I’m building practical experience through academic work, projects and an image analyst internship.',
           objectiveLabel: 'CAREER OBJECTIVE',
@@ -99,25 +100,58 @@ i18n.use(initReactI18next).init({
         },
         experience: { role: 'Image Analyst Intern' },
         education: {
-          degree: 'B.Sc. Computer Science with Geo-Informatics',
+          currentScore: 'Current academic score: {{score}}',
         },
         resume: {
           eyebrow: '04 / RESUME',
           title: 'A clear view of my experience.',
           description:
-            'Preview or download my resume when the verified PDF is available.',
+            'My verified resume PDF is available to preview here, open in a new tab, or download.',
+          summaryLabel: 'PROFESSIONAL SUMMARY',
+          summary:
+            'B.Sc. Computer Science with Geo-Informatics (Honours) student at MGRDPR University, Gadag, with a current academic score of 77.9% and expected graduation in 2027. Building practical experience in GIS, remote sensing, Earth observation and geospatial development through academic work, selected projects and an Image Analyst internship.',
+          educationLabel: 'EDUCATION',
+          internshipLabel: 'INTERNSHIP',
+          skillsLabel: 'TECHNICAL SKILLS',
+          projectsLabel: 'SELECTED GIS PROJECTS',
+          projectTechnologies: 'Project technologies',
+          viewProject: 'View project case study',
           previewTitle: 'Resume preview',
-          placeholderTitle: 'Resume PDF not added yet',
+          placeholderTitle: 'Resume PDF unavailable',
           placeholderDescription:
-            'The portfolio does not currently contain a resume PDF. Please provide your actual resume to enable its preview and download.',
+            'The resume PDF could not be loaded. Check that the file exists at /resume/Shashank_Hattalageri_Resume.pdf.',
           configureHint:
-            'After adding your PDF under public/, set VITE_RESUME_PDF_PATH to its site path.',
+            'The bundled PDF is at public/resume/Shashank_Hattalageri_Resume.pdf. Set VITE_RESUME_PDF_PATH only if you move it.',
           download: 'Download Resume PDF',
           openPdf: 'Open resume PDF',
           pending: 'PDF not available',
+          comingSoon: 'Resume PDF unavailable.',
+        },
+        certifications: {
+          eyebrow: '05 / CERTIFICATIONS',
+          title: 'Certifications and presentations.',
+          description:
+            'Preview or open the uploaded certificate PDFs. Dates and other details are shown as provided.',
+          pdfPreview: '{{title}} certificate PDF preview',
+          categories: {
+            internship: 'Internship',
+            gisTraining: 'GIS Training',
+          },
+          role: 'Role',
+          startDate: 'Start date',
+          endDate: 'End date',
+          completionDate: 'Completion date',
+          duration: 'Duration',
+          viewCertificate: 'View Certificate',
+          downloadCertificate: 'Download Certificate',
+          imageUnavailable: 'Certificate image not supplied yet.',
+          imageAlt: '{{title}} certificate preview',
+          openPreview: 'Open {{title}} certificate preview',
+          verifiedDate: 'Verified date',
+          viewCredential: 'View credential',
         },
         contact: {
-          eyebrow: '07 / CONTACT',
+          eyebrow: '08 / CONTACT',
           title: 'Let’s connect about geospatial work.',
           description:
             'For GIS fresher opportunities, project conversations, or professional networking, reach out through any of these channels.',
@@ -131,7 +165,7 @@ i18n.use(initReactI18next).init({
           profileAction: 'Open profile',
         },
         projects: {
-          eyebrow: '05 / SELECTED PROJECTS',
+          eyebrow: '06 / SELECTED PROJECTS',
           title: 'Work rooted in real places and real data.',
           description:
             'A live selection of public geospatial repositories from GitHub. Summaries are based on repository metadata and project READMEs.',
@@ -200,7 +234,7 @@ i18n.use(initReactI18next).init({
             'Google Earth Engine and basemap attribution remains visible in the original screenshot.',
         },
         geospatial: {
-          eyebrow: '06 / INTERACTIVE GEOSPATIAL EXPERIENCE',
+          eyebrow: '07 / INTERACTIVE GEOSPATIAL EXPERIENCE',
           title: 'Explore the places behind the projects.',
           description:
             'Rotate the globe or explore a project-location map. Markers show approximate city centers, not project boundaries or measured results.',
@@ -271,6 +305,7 @@ i18n.use(initReactI18next).init({
           education: 'ಶಿಕ್ಷಣ',
           experience: 'ಅನುಭವ',
           resume: 'ರೆಸ್ಯೂಮ್',
+          certifications: 'ಪ್ರಮಾಣಪತ್ರಗಳು',
           contact: 'ಸಂಪರ್ಕ',
           language: 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ',
           openMenu: 'ವಿಭಾಗಗಳ ಮೆನು ತೆರೆಯಿರಿ',
@@ -283,10 +318,10 @@ i18n.use(initReactI18next).init({
           line2: 'ಭೂಸ್ಥಳಿಕ',
           line3: 'ಪರಿಹಾರಗಳ',
           line4: 'ನಿರ್ಮಾಣ',
-          introduction:
-            'ಭೂಗೋಳಿಕ ಮಾಹಿತಿಯನ್ನು ಉಪಯುಕ್ತ ಒಳನೋಟವಾಗಿ ಪರಿವರ್ತಿಸಲು GIS, ಉಪಗ್ರಹ ಚಿತ್ರಗಳು ಮತ್ತು ಸಾಫ್ಟ್‌ವೇರ್ ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತವೆ ಎಂಬುದನ್ನು ಅಧ್ಯಯನ ಮಾಡುತ್ತಿರುವ ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಮತ್ತು ಜಿಯೋ-ಇನ್ಫಾರ್ಮ್ಯಾಟಿಕ್ಸ್ ವಿದ್ಯಾರ್ಥಿ.',
           disciplines:
             'GIS / ದೂರಸಂವೇದನೆ / ಭೂ ವೀಕ್ಷಣೆ / ಭೂಸ್ಥಳಿಕ ಅಭಿವೃದ್ಧಿ',
+          introduction:
+            'B.Sc. Computer Science with Geo-Informatics (Honours) ವಿದ್ಯಾರ್ಥಿ. GIS, ಉಪಗ್ರಹ ಚಿತ್ರಗಳು ಮತ್ತು ಸಾಫ್ಟ್‌ವೇರ್ ಮೂಲಕ ಭೌಗೋಳಿಕ ಮಾಹಿತಿಯನ್ನು ಉಪಯುಕ್ತ ಒಳನೋಟವಾಗಿ ಪರಿವರ್ತಿಸುವುದನ್ನು ಅನ್ವೇಷಿಸುತ್ತಿದ್ದೇನೆ.',
           locationLabel: 'ಸ್ಥಳ',
           location: 'ಗದಗ, ಭಾರತ',
           focusLabel: 'ಆಸಕ್ತಿ',
@@ -309,7 +344,7 @@ i18n.use(initReactI18next).init({
           description:
             'ಜಿಯೋ-ಇನ್ಫಾರ್ಮ್ಯಾಟಿಕ್ಸ್ ಜೊತೆಗೆ ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಅಧ್ಯಯನ ಮಾಡುತ್ತಿದ್ದು, ಭೂಸ್ಥಳಿಕ ಮಾಹಿತಿಯನ್ನು ಉಪಯುಕ್ತವಾಗಿಸುವ ಸಾಧನಗಳು ಮತ್ತು ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ಆಸಕ್ತಿ ಬೆಳೆಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ.',
           paragraph1:
-            'ಕರ್ನಾಟಕದ ಗದಗದಲ್ಲಿರುವ MGRDPR ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿ ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಜೊತೆಗೆ ಜಿಯೋ-ಇನ್ಫಾರ್ಮ್ಯಾಟಿಕ್ಸ್‌ನಲ್ಲಿ ಬಿ.ಎಸ್ಸಿ. ಪದವಿ ಓದುತ್ತಿದ್ದೇನೆ. 2027ರಲ್ಲಿ ಪದವಿ ಪೂರ್ಣಗೊಳ್ಳುವ ನಿರೀಕ್ಷೆಯಿದೆ.',
+            'ಗದಗದ MGRDPR University ನಲ್ಲಿ B.Sc. Computer Science with Geo-Informatics (Honours) ಪದವಿ ಓದುತ್ತಿದ್ದೇನೆ. ಪ್ರಸ್ತುತ ಶೈಕ್ಷಣಿಕ ಅಂಕ 77.9%; 2027ರಲ್ಲಿ ಪದವಿ ಪೂರ್ಣಗೊಳ್ಳುವ ನಿರೀಕ್ಷೆಯಿದೆ.',
           paragraph2:
             'GIS, ದೂರಸಂವೇದನೆ, ಭೂ ವೀಕ್ಷಣೆ ಮತ್ತು ಭೂಸ್ಥಳಿಕ ಅಭಿವೃದ್ಧಿಯಲ್ಲಿ ಆಸಕ್ತಿ ಹೊಂದಿದ್ದೇನೆ. ಶೈಕ್ಷಣಿಕ ಕೆಲಸ, ಯೋಜನೆಗಳು ಮತ್ತು ಚಿತ್ರ ವಿಶ್ಲೇಷಕ ಇಂಟರ್ನ್‌ಶಿಪ್ ಮೂಲಕ ಪ್ರಾಯೋಗಿಕ ಅನುಭವ ಬೆಳೆಸುತ್ತಿದ್ದೇನೆ.',
           objectiveLabel: 'ವೃತ್ತಿ ಗುರಿ',
@@ -341,25 +376,58 @@ i18n.use(initReactI18next).init({
         },
         experience: { role: 'ಚಿತ್ರ ವಿಶ್ಲೇಷಕ ಇಂಟರ್ನ್' },
         education: {
-          degree: 'ಜಿಯೋ-ಇನ್ಫಾರ್ಮ್ಯಾಟಿಕ್ಸ್ ಜೊತೆಗೆ ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್‌ನಲ್ಲಿ ಬಿ.ಎಸ್ಸಿ.',
+          currentScore: 'ಪ್ರಸ್ತುತ ಶೈಕ್ಷಣಿಕ ಅಂಕ: {{score}}',
         },
         resume: {
           eyebrow: '04 / ರೆಸ್ಯೂಮ್',
           title: 'ನನ್ನ ಅನುಭವದ ಸ್ಪಷ್ಟ ಪರಿಚಯ.',
           description:
-            'ಪರಿಶೀಲಿಸಿದ PDF ಲಭ್ಯವಾದಾಗ ನನ್ನ ರೆಸ್ಯೂಮ್ ಅನ್ನು ವೀಕ್ಷಿಸಿ ಅಥವಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.',
+            'ನನ್ನ ಪರಿಶೀಲಿಸಿದ ರೆಸ್ಯೂಮ್ PDF ಇಲ್ಲಿ ಪೂರ್ವವೀಕ್ಷಿಸಲು, ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಲು ಅಥವಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಲಭ್ಯವಿದೆ.',
+          summaryLabel: 'ವೃತ್ತಿಪರ ಸಾರಾಂಶ',
+          summary:
+            'ಗದಗದ MGRDPR University ನಲ್ಲಿ B.Sc. Computer Science with Geo-Informatics (Honours) ಓದುತ್ತಿದ್ದೇನೆ. ಪ್ರಸ್ತುತ ಶೈಕ್ಷಣಿಕ ಅಂಕ 77.9% ಮತ್ತು 2027ರಲ್ಲಿ ಪದವಿ ಪೂರ್ಣಗೊಳ್ಳುವ ನಿರೀಕ್ಷೆಯಿದೆ. ಶೈಕ್ಷಣಿಕ ಕೆಲಸ, ಆಯ್ದ ಯೋಜನೆಗಳು ಮತ್ತು ಚಿತ್ರ ವಿಶ್ಲೇಷಕ ಇಂಟರ್ನ್‌ಶಿಪ್ ಮೂಲಕ GIS, ದೂರಸಂವೇದನೆ, ಭೂ ವೀಕ್ಷಣೆ ಹಾಗೂ ಭೂಸ್ಥಳಿಕ ಅಭಿವೃದ್ಧಿಯಲ್ಲಿ ಪ್ರಾಯೋಗಿಕ ಅನುಭವ ಬೆಳೆಸುತ್ತಿದ್ದೇನೆ.',
+          educationLabel: 'ಶಿಕ್ಷಣ',
+          internshipLabel: 'ಇಂಟರ್ನ್‌ಶಿಪ್',
+          skillsLabel: 'ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯಗಳು',
+          projectsLabel: 'ಆಯ್ದ GIS ಯೋಜನೆಗಳು',
+          projectTechnologies: 'ಯೋಜನೆಯ ತಂತ್ರಜ್ಞಾನಗಳು',
+          viewProject: 'ಯೋಜನಾ ಅಧ್ಯಯನ ವೀಕ್ಷಿಸಿ',
           previewTitle: 'ರೆಸ್ಯೂಮ್ ಪೂರ್ವವೀಕ್ಷಣೆ',
-          placeholderTitle: 'ರೆಸ್ಯೂಮ್ PDF ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ',
+          placeholderTitle: 'ರೆಸ್ಯೂಮ್ PDF ಲಭ್ಯವಿಲ್ಲ',
           placeholderDescription:
-            'ಈ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿ ಈಗ ರೆಸ್ಯೂಮ್ PDF ಇಲ್ಲ. ಪೂರ್ವವೀಕ್ಷಣೆ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಸಕ್ರಿಯಗೊಳಿಸಲು ನಿಮ್ಮ ನಿಜವಾದ ರೆಸ್ಯೂಮ್ ಒದಗಿಸಿ.',
+            'ರೆಸ್ಯೂಮ್ PDF ಲೋಡ್ ಆಗಲಿಲ್ಲ. /resume/Shashank_Hattalageri_Resume.pdf ನಲ್ಲಿ ಫೈಲ್ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.',
           configureHint:
-            'PDF ಅನ್ನು public/ ಒಳಗೆ ಸೇರಿಸಿದ ನಂತರ, ಅದರ ವೆಬ್ ಪಥವನ್ನು VITE_RESUME_PDF_PATH ನಲ್ಲಿ ಹೊಂದಿಸಿ.',
+            'ಬಂಡಲ್ ಮಾಡಿದ PDF public/resume/Shashank_Hattalageri_Resume.pdf ನಲ್ಲಿ ಇದೆ. PDF ಸ್ಥಳಾಂತರಿಸಿದರೆ ಮಾತ್ರ VITE_RESUME_PDF_PATH ಹೊಂದಿಸಿ.',
           download: 'ರೆಸ್ಯೂಮ್ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
           openPdf: 'ರೆಸ್ಯೂಮ್ PDF ತೆರೆಯಿರಿ',
           pending: 'PDF ಲಭ್ಯವಿಲ್ಲ',
+          comingSoon: 'ರೆಸ್ಯೂಮ್ PDF ಲಭ್ಯವಿಲ್ಲ.',
+        },
+        certifications: {
+          eyebrow: '05 / ಪ್ರಮಾಣಪತ್ರಗಳು',
+          title: 'ಪ್ರಮಾಣಪತ್ರಗಳು ಮತ್ತು ಪ್ರಸ್ತುತಿಗಳು.',
+          description:
+            'ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಪ್ರಮಾಣಪತ್ರ PDF‌ಗಳನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಿ ಅಥವಾ ತೆರೆಯಿರಿ. ದಿನಾಂಕಗಳು ಮತ್ತು ಇತರ ವಿವರಗಳನ್ನು ಒದಗಿಸಿದಂತೆಯೇ ತೋರಿಸಲಾಗಿದೆ.',
+          pdfPreview: '{{title}} ಪ್ರಮಾಣಪತ್ರ PDF ಪೂರ್ವವೀಕ್ಷಣೆ',
+          categories: {
+            internship: 'ಇಂಟರ್ನ್‌ಶಿಪ್',
+            gisTraining: 'GIS ತರಬೇತಿ',
+          },
+          role: 'ಪಾತ್ರ',
+          startDate: 'ಪ್ರಾರಂಭ ದಿನಾಂಕ',
+          endDate: 'ಮುಕ್ತಾಯ ದಿನಾಂಕ',
+          completionDate: 'ಪೂರ್ಣಗೊಳಿಸಿದ ದಿನಾಂಕ',
+          duration: 'ಅವಧಿ',
+          viewCertificate: 'ಪ್ರಮಾಣಪತ್ರ ವೀಕ್ಷಿಸಿ',
+          downloadCertificate: 'ಪ್ರಮಾಣಪತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+          imageUnavailable: 'ಪ್ರಮಾಣಪತ್ರದ ಚಿತ್ರ ಇನ್ನೂ ಒದಗಿಸಿಲ್ಲ.',
+          imageAlt: '{{title}} ಪ್ರಮಾಣಪತ್ರದ ಪೂರ್ವವೀಕ್ಷಣೆ',
+          openPreview: '{{title}} ಪ್ರಮಾಣಪತ್ರದ ಪೂರ್ವವೀಕ್ಷಣೆ ತೆರೆಯಿರಿ',
+          verifiedDate: 'ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ',
+          viewCredential: 'ಪ್ರಮಾಣಪತ್ರ ವೀಕ್ಷಿಸಿ',
         },
         contact: {
-          eyebrow: '07 / ಸಂಪರ್ಕ',
+          eyebrow: '08 / ಸಂಪರ್ಕ',
           title: 'ಭೂಸ್ಥಳಿಕ ಕೆಲಸದ ಕುರಿತು ಸಂಪರ್ಕಿಸೋಣ.',
           description:
             'GIS ಆರಂಭಿಕ ಹುದ್ದೆಗಳು, ಯೋಜನೆಗಳ ಚರ್ಚೆ ಅಥವಾ ವೃತ್ತಿಪರ ಸಂಪರ್ಕಕ್ಕಾಗಿ ಕೆಳಗಿನ ಮಾರ್ಗಗಳಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.',
@@ -373,7 +441,7 @@ i18n.use(initReactI18next).init({
           profileAction: 'ಪ್ರೊಫೈಲ್ ತೆರೆಯಿರಿ',
         },
         projects: {
-          eyebrow: '05 / ಆಯ್ದ ಯೋಜನೆಗಳು',
+          eyebrow: '06 / ಆಯ್ದ ಯೋಜನೆಗಳು',
           title: 'ನೈಜ ಸ್ಥಳಗಳು ಮತ್ತು ನೈಜ ದತ್ತಾಂಶ ಆಧಾರಿತ ಕೆಲಸ.',
           description:
             'GitHub‌ನ ಸಾರ್ವಜನಿಕ ಭೂಸ್ಥಳಿಕ ರೆಪೊಸಿಟರಿಗಳ ನೇರ ಆಯ್ಕೆ. ಸಾರಾಂಶಗಳು ರೆಪೊಸಿಟರಿ ಮಾಹಿತಿ ಮತ್ತು README ಆಧಾರಿತವಾಗಿವೆ.',
@@ -445,7 +513,7 @@ i18n.use(initReactI18next).init({
             'ಮೂಲ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ನಲ್ಲಿ Google Earth Engine ಮತ್ತು ಬೇಸ್‌ಮ್ಯಾಪ್ ಉಲ್ಲೇಖ ಗೋಚರಿಸುತ್ತದೆ.',
         },
         geospatial: {
-          eyebrow: '06 / ಸಂವಾದಾತ್ಮಕ ಭೂಸ್ಥಳಿಕ ಅನುಭವ',
+          eyebrow: '07 / ಸಂವಾದಾತ್ಮಕ ಭೂಸ್ಥಳಿಕ ಅನುಭವ',
           title: 'ಯೋಜನೆಗಳ ಹಿಂದಿರುವ ಸ್ಥಳಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.',
           description:
             'ಗೋಳವನ್ನು ತಿರುಗಿಸಿ ಅಥವಾ ಯೋಜನಾ ಸ್ಥಳಗಳ ನಕ್ಷೆಯನ್ನು ವೀಕ್ಷಿಸಿ. ಗುರುತುಗಳು ಅಂದಾಜು ನಗರ ಕೇಂದ್ರಗಳನ್ನು ಸೂಚಿಸುತ್ತವೆ; ಯೋಜನೆಯ ಗಡಿಗಳನ್ನಾಗಲಿ ಅಳತೆ ಫಲಿತಾಂಶಗಳನ್ನಾಗಲಿ ಅಲ್ಲ.',
@@ -516,6 +584,7 @@ i18n.use(initReactI18next).init({
           education: 'शिक्षा',
           experience: 'अनुभव',
           resume: 'रिज़्यूमे',
+          certifications: 'प्रमाणपत्र',
           contact: 'संपर्क',
           language: 'भाषा चुनें',
           openMenu: 'अनुभाग मेनू खोलें',
@@ -528,10 +597,10 @@ i18n.use(initReactI18next).init({
           line2: 'भू-स्थानिक',
           line3: 'समाधानों',
           line4: 'का निर्माण',
-          introduction:
-            'कंप्यूटर साइंस और जियो-इन्फॉर्मेटिक्स का विद्यार्थी, जो यह जान रहा है कि GIS, उपग्रह चित्र और सॉफ़्टवेयर भौगोलिक डेटा को उपयोगी जानकारी में कैसे बदल सकते हैं।',
           disciplines:
             'GIS / रिमोट सेंसिंग / पृथ्वी अवलोकन / भू-स्थानिक विकास',
+          introduction:
+            'B.Sc. Computer Science with Geo-Informatics (Honours) का विद्यार्थी, जो GIS, उपग्रह चित्रों और सॉफ़्टवेयर के माध्यम से भौगोलिक डेटा को उपयोगी जानकारी में बदलने के तरीके खोज रहा है।',
           locationLabel: 'स्थान',
           location: 'गदग, भारत',
           focusLabel: 'रुचि',
@@ -554,7 +623,7 @@ i18n.use(initReactI18next).init({
           description:
             'मैं जियो-इन्फॉर्मेटिक्स के साथ कंप्यूटर साइंस पढ़ रहा हूँ और उन उपकरणों व विश्लेषण में रुचि विकसित कर रहा हूँ जो भू-स्थानिक जानकारी को उपयोगी बनाते हैं।',
           paragraph1:
-            'मैं गदग, कर्नाटक स्थित MGRDPR University में जियो-इन्फॉर्मेटिक्स सहित B.Sc. Computer Science की पढ़ाई कर रहा हूँ। मेरी डिग्री 2027 में पूरी होने की अपेक्षा है।',
+            'मैं Gadag स्थित MGRDPR University में B.Sc. Computer Science with Geo-Informatics (Honours) की पढ़ाई कर रहा हूँ। मेरा वर्तमान शैक्षणिक स्कोर 77.9% है और 2027 में स्नातक होने की अपेक्षा है।',
           paragraph2:
             'मेरी रुचियों में GIS, रिमोट सेंसिंग, पृथ्वी अवलोकन और भू-स्थानिक विकास शामिल हैं। अकादमिक काम, प्रोजेक्ट और इमेज एनालिस्ट इंटर्नशिप के ज़रिए व्यावहारिक अनुभव बना रहा हूँ।',
           objectiveLabel: 'करियर उद्देश्य',
@@ -586,25 +655,58 @@ i18n.use(initReactI18next).init({
         },
         experience: { role: 'इमेज एनालिस्ट इंटर्न' },
         education: {
-          degree: 'जियो-इन्फॉर्मेटिक्स के साथ B.Sc. Computer Science',
+          currentScore: 'वर्तमान शैक्षणिक स्कोर: {{score}}',
         },
         resume: {
           eyebrow: '04 / रिज़्यूमे',
           title: 'मेरे अनुभव की स्पष्ट झलक।',
           description:
-            'सत्यापित PDF उपलब्ध होने पर मेरा रिज़्यूमे देखें या डाउनलोड करें।',
+            'मेरा सत्यापित रिज़्यूमे PDF यहाँ पूर्वावलोकन, नए टैब में खोलने या डाउनलोड करने के लिए उपलब्ध है।',
+          summaryLabel: 'पेशेवर परिचय',
+          summary:
+            'Gadag स्थित MGRDPR University में B.Sc. Computer Science with Geo-Informatics (Honours) का विद्यार्थी। वर्तमान शैक्षणिक स्कोर 77.9% है और 2027 में स्नातक होने की अपेक्षा है। शैक्षणिक कार्य, चुने हुए प्रोजेक्ट और Image Analyst इंटर्नशिप के माध्यम से GIS, रिमोट सेंसिंग, पृथ्वी अवलोकन और भू-स्थानिक विकास में व्यावहारिक अनुभव बना रहा हूँ।',
+          educationLabel: 'शिक्षा',
+          internshipLabel: 'इंटर्नशिप',
+          skillsLabel: 'तकनीकी कौशल',
+          projectsLabel: 'चुने हुए GIS प्रोजेक्ट',
+          projectTechnologies: 'प्रोजेक्ट तकनीकें',
+          viewProject: 'प्रोजेक्ट केस स्टडी देखें',
           previewTitle: 'रिज़्यूमे पूर्वावलोकन',
-          placeholderTitle: 'रिज़्यूमे PDF अभी जोड़ा नहीं गया है',
+          placeholderTitle: 'रिज़्यूमे PDF उपलब्ध नहीं है',
           placeholderDescription:
-            'इस पोर्टफ़ोलियो में अभी रिज़्यूमे PDF नहीं है। पूर्वावलोकन और डाउनलोड चालू करने के लिए कृपया अपना वास्तविक रिज़्यूमे दें।',
+            'रिज़्यूमे PDF लोड नहीं हो सका। जाँचें कि फ़ाइल /resume/Shashank_Hattalageri_Resume.pdf पर मौजूद है।',
           configureHint:
-            'PDF को public/ में जोड़ने के बाद उसका साइट पथ VITE_RESUME_PDF_PATH में सेट करें।',
+            'बंडल किया गया PDF public/resume/Shashank_Hattalageri_Resume.pdf पर है। PDF को स्थानांतरित करने पर ही VITE_RESUME_PDF_PATH बदलें।',
           download: 'रिज़्यूमे PDF डाउनलोड करें',
           openPdf: 'रिज़्यूमे PDF खोलें',
           pending: 'PDF उपलब्ध नहीं',
+          comingSoon: 'रिज़्यूमे PDF उपलब्ध नहीं है।',
+        },
+        certifications: {
+          eyebrow: '05 / प्रमाणपत्र',
+          title: 'प्रमाणपत्र और प्रस्तुतियाँ।',
+          description:
+            'अपलोड किए गए प्रमाणपत्र PDF का पूर्वावलोकन करें या खोलें। तिथियाँ और अन्य विवरण दिए गए अनुसार दिखाए गए हैं।',
+          pdfPreview: '{{title}} प्रमाणपत्र PDF पूर्वावलोकन',
+          categories: {
+            internship: 'इंटर्नशिप',
+            gisTraining: 'GIS प्रशिक्षण',
+          },
+          role: 'भूमिका',
+          startDate: 'आरंभ तिथि',
+          endDate: 'समाप्ति तिथि',
+          completionDate: 'पूरा करने की तिथि',
+          duration: 'अवधि',
+          viewCertificate: 'प्रमाणपत्र देखें',
+          downloadCertificate: 'प्रमाणपत्र डाउनलोड करें',
+          imageUnavailable: 'प्रमाणपत्र की छवि अभी उपलब्ध नहीं है।',
+          imageAlt: '{{title}} प्रमाणपत्र पूर्वावलोकन',
+          openPreview: '{{title}} प्रमाणपत्र पूर्वावलोकन खोलें',
+          verifiedDate: 'सत्यापन तिथि',
+          viewCredential: 'प्रमाणपत्र देखें',
         },
         contact: {
-          eyebrow: '07 / संपर्क',
+          eyebrow: '08 / संपर्क',
           title: 'भू-स्थानिक कार्य पर बात करें।',
           description:
             'GIS फ्रेशर अवसरों, प्रोजेक्ट चर्चा या पेशेवर संपर्क के लिए इनमें से किसी माध्यम से संपर्क करें।',
@@ -618,7 +720,7 @@ i18n.use(initReactI18next).init({
           profileAction: 'प्रोफ़ाइल खोलें',
         },
         projects: {
-          eyebrow: '05 / चुनिंदा प्रोजेक्ट',
+          eyebrow: '06 / चुनिंदा प्रोजेक्ट',
           title: 'वास्तविक स्थानों और वास्तविक डेटा पर आधारित काम।',
           description:
             'GitHub के सार्वजनिक भू-स्थानिक रिपॉज़िटरी का लाइव चयन। सारांश रिपॉज़िटरी की जानकारी और README पर आधारित हैं।',
@@ -690,7 +792,7 @@ i18n.use(initReactI18next).init({
             'मूल स्क्रीनशॉट में Google Earth Engine और बेसमैप का श्रेय दिखाई देता है।',
         },
         geospatial: {
-          eyebrow: '06 / इंटरैक्टिव भू-स्थानिक अनुभव',
+          eyebrow: '07 / इंटरैक्टिव भू-स्थानिक अनुभव',
           title: 'प्रोजेक्ट के पीछे की जगहें देखें।',
           description:
             'ग्लोब घुमाएँ या प्रोजेक्ट स्थानों का नक्शा देखें। पिन शहर के अनुमानित केंद्र दिखाते हैं, प्रोजेक्ट की सीमाएँ या मापे गए परिणाम नहीं।',

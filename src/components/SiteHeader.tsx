@@ -20,6 +20,7 @@ const sectionLinks = [
   { href: '#education', labelKey: 'navigation.education' },
   { href: '#experience', labelKey: 'navigation.experience' },
   { href: '#resume', labelKey: 'navigation.resume' },
+  { href: '#certifications', labelKey: 'navigation.certifications' },
   { href: '#contact', labelKey: 'navigation.contact' },
 ]
 

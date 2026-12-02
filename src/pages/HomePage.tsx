@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import ContactSection from '../sections/ContactSection'
+import CertificationsSection from '../sections/CertificationsSection'
 import GeospatialExperienceSection from '../sections/GeospatialExperienceSection'
 import HeroSection from '../sections/HeroSection'
 import ProfileSections from '../sections/ProfileSections'
@@ -22,6 +23,7 @@ function HomePage() {
       <HeroSection />
       <ProfileSections />
       <ResumeSection />
+      <CertificationsSection />
       <ProjectsSection />
       <GeospatialExperienceSection />
       <ContactSection />
