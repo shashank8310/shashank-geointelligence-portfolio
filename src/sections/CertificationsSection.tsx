@@ -1,4 +1,4 @@
-import { Award, Download, ExternalLink } from 'lucide-react'
+import { Award, Download, ExternalLink, FileText } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import SectionHeading from '../components/SectionHeading'
@@ -45,14 +45,47 @@ function CertificationsSection() {
               className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a1a2e]"
             >
               {certification.pdfPath ? (
-                <iframe
-                  src={certification.pdfPath}
-                  title={t('certifications.pdfPreview', {
-                    title: certification.title,
-                  })}
-                  loading="lazy"
-                  className="h-80 w-full border-b border-white/[0.08] bg-white sm:h-96"
-                />
+                <>
+                  {/* Desktop: PDF iframe preview */}
+                  <div className="hidden sm:block">
+                    <iframe
+                      src={certification.pdfPath}
+                      title={t('certifications.pdfPreview', {
+                        title: certification.title,
+                      })}
+                      loading="lazy"
+                      className="h-80 w-full border-b border-white/[0.08] bg-white sm:h-96"
+                    />
+                  </div>
+                  {/* Mobile: document presentation */}
+                  <div className="block sm:hidden p-6 sm:p-7">
+                    <div className="flex flex-col items-center justify-center text-center p-6">
+                      <FileText size={32} className="mb-4 text-cyan-300" />
+                      <h3 className="text-lg font-semibold text-white mb-3">
+                        {certification.title}
+                      </h3>
+                      <div className="flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-sm">
+                        <a
+                          href={certification.pdfPath}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#1677ff] px-4 text-sm font-semibold text-white transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                        >
+                          <ExternalLink aria-hidden="true" size={15} />
+                          {t('certifications.viewCertificate')}
+                        </a>
+                        <a
+                          href={certification.pdfPath}
+                          download={certification.pdfPath.split('/').pop()}
+                          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/10 px-4 text-sm font-medium text-slate-200 transition hover:border-cyan-300/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                        >
+                          <Download aria-hidden="true" size={15} />
+                          {t('certifications.downloadCertificate')}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </>
               ) : certification.image ? (
                 <a
                   href={certification.image}

@@ -242,12 +242,45 @@ function ResumeSection() {
 
           <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a1a2e]">
             {resumePdfPath ? (
-              <iframe
-                src={resumePdfPath}
-                title={t('resume.previewTitle')}
-                loading="lazy"
-                className="aspect-[8.5/11] min-h-[30rem] w-full bg-white sm:min-h-[42rem]"
-              />
+              <>
+                {/* Desktop: PDF iframe preview */}
+                <div className="hidden sm:block">
+                  <iframe
+                    src={resumePdfPath}
+                    title={t('resume.previewTitle')}
+                    loading="lazy"
+                    className="aspect-[8.5/11] min-h-[30rem] w-full bg-white sm:min-h-[42rem]"
+                  />
+                </div>
+                {/* Mobile: document presentation */}
+                <div className="block sm:hidden p-6">
+                  <div className="flex flex-col items-center justify-center text-center p-8">
+                    <FileText size={48} className="mb-4 text-cyan-300" />
+                    <h3 className="text-lg font-semibold text-white mb-2">
+                      {t('resume.previewTitle')}
+                    </h3>
+                    <div className="flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-sm">
+                      <a
+                        href={resumePdfPath}
+                        download
+                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1677ff] px-5 text-sm font-semibold text-white transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                      >
+                        <Download aria-hidden="true" size={16} />
+                        {t('resume.download')}
+                      </a>
+                      <a
+                        href={resumePdfPath}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/10 px-5 text-sm font-medium text-slate-200 transition hover:border-cyan-300/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                      >
+                        <ExternalLink aria-hidden="true" size={16} />
+                        {t('resume.openPdf')}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </>
             ) : (
               <div
                 role="status"
