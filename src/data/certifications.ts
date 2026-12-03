@@ -1,12 +1,15 @@
 export type Certification = {
   title: string
+  titleKey?: string
   issuer: string
+  issuerKey?: string
   category?: 'internship' | 'gisTraining'
   pdfPath?: string
   role?: string
   startDate?: string
   endDate?: string
   completionDate?: string
+  completionDateKey?: string
   duration?: string
   image?: string
   imageAlt?: string
@@ -33,7 +36,20 @@ export const certifications: Certification[] = [
     duration: '1 hour 10 minutes',
   },
   {
-    title: 'ISRO Geospatial / Remote Sensing Poster Presentation Certificate',
-    issuer: 'ISRO',
+    title: 'National Space Day 2024 – Poster Presentation Competition',
+    titleKey: 'certifications.items.nationalSpaceDay.title',
+    issuer:
+      'Human Space Flight Centre, ISRO, Bengaluru & Karnataka State Rural Development and Panchayat Raj University, Gadag',
+    issuerKey: 'certifications.items.nationalSpaceDay.issuer',
+    completionDateKey: 'certifications.items.nationalSpaceDay.completionDate',
+    image: '/certificates/national_space_day_certificate_transparent.png',
+  },
+  {
+    title: 'Earth Sessions – Python for Earth Data',
+    titleKey: 'certifications.items.earthSessions.title',
+    issuer: 'Earth Sessions',
+    issuerKey: 'certifications.items.earthSessions.issuer',
+    completionDateKey: 'certifications.items.earthSessions.completionDate',
+    pdfPath: '/certificates/Attendance_Certificate_Corrected_Name.pdf',
   },
 ]

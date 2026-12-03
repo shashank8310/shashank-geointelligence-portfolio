@@ -133,6 +133,19 @@ i18n.use(initReactI18next).init({
           description:
             'Preview or open the uploaded certificate PDFs. Dates and other details are shown as provided.',
           pdfPreview: '{{title}} certificate PDF preview',
+          items: {
+            nationalSpaceDay: {
+              title: 'National Space Day 2024 – Poster Presentation Competition',
+              issuer:
+                'Human Space Flight Centre, ISRO, Bengaluru & Karnataka State Rural Development and Panchayat Raj University, Gadag',
+              completionDate: '9 August 2024',
+            },
+            earthSessions: {
+              title: 'Earth Sessions – Python for Earth Data',
+              issuer: 'Earth Sessions',
+              completionDate: '24 November 2026',
+            },
+          },
           categories: {
             internship: 'Internship',
             gisTraining: 'GIS Training',
@@ -409,6 +422,19 @@ i18n.use(initReactI18next).init({
           description:
             'ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಪ್ರಮಾಣಪತ್ರ PDF‌ಗಳನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಿ ಅಥವಾ ತೆರೆಯಿರಿ. ದಿನಾಂಕಗಳು ಮತ್ತು ಇತರ ವಿವರಗಳನ್ನು ಒದಗಿಸಿದಂತೆಯೇ ತೋರಿಸಲಾಗಿದೆ.',
           pdfPreview: '{{title}} ಪ್ರಮಾಣಪತ್ರ PDF ಪೂರ್ವವೀಕ್ಷಣೆ',
+          items: {
+            nationalSpaceDay: {
+              title: 'ರಾಷ್ಟ್ರೀಯ ಬಾಹ್ಯಾಕಾಶ ದಿನ 2024 – ಪೋಸ್ಟರ್ ಪ್ರಸ್ತುತಿ ಸ್ಪರ್ಧೆ',
+              issuer:
+                'ಮಾನವ ಬಾಹ್ಯಾಕಾಶ ಯಾನ ಕೇಂದ್ರ, ಇಸ್ರೋ, ಬೆಂಗಳೂರು ಮತ್ತು ಕರ್ನಾಟಕ ರಾಜ್ಯ ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಹಾಗೂ ಪಂಚಾಯತ್ ರಾಜ್ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಗದಗ',
+              completionDate: '9 ಆಗಸ್ಟ್ 2024',
+            },
+            earthSessions: {
+              title: 'Earth Sessions – ಭೂಮಿಯ ದತ್ತಾಂಶಕ್ಕಾಗಿ Python',
+              issuer: 'Earth Sessions',
+              completionDate: '24 ನವೆಂಬರ್ 2026',
+            },
+          },
           categories: {
             internship: 'ಇಂಟರ್ನ್‌ಶಿಪ್',
             gisTraining: 'GIS ತರಬೇತಿ',
@@ -688,6 +714,19 @@ i18n.use(initReactI18next).init({
           description:
             'अपलोड किए गए प्रमाणपत्र PDF का पूर्वावलोकन करें या खोलें। तिथियाँ और अन्य विवरण दिए गए अनुसार दिखाए गए हैं।',
           pdfPreview: '{{title}} प्रमाणपत्र PDF पूर्वावलोकन',
+          items: {
+            nationalSpaceDay: {
+              title: 'राष्ट्रीय अंतरिक्ष दिवस 2024 – पोस्टर प्रस्तुति प्रतियोगिता',
+              issuer:
+                'मानव अंतरिक्ष उड़ान केंद्र, इसरो, बेंगलुरु एवं कर्नाटक राज्य ग्रामीण विकास एवं पंचायत राज विश्वविद्यालय, गदग',
+              completionDate: '9 अगस्त 2024',
+            },
+            earthSessions: {
+              title: 'Earth Sessions – पृथ्वी डेटा के लिए Python',
+              issuer: 'Earth Sessions',
+              completionDate: '24 नवंबर 2026',
+            },
+          },
           categories: {
             internship: 'इंटर्नशिप',
             gisTraining: 'GIS प्रशिक्षण',

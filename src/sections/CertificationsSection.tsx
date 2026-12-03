@@ -6,6 +6,18 @@ import { certifications } from '../data/certifications'
 
 function CertificationsSection() {
   const { t } = useTranslation()
+  const translatedCertifications = certifications.map((certification) => ({
+    ...certification,
+    title: certification.titleKey
+      ? t(certification.titleKey)
+      : certification.title,
+    issuer: certification.issuerKey
+      ? t(certification.issuerKey)
+      : certification.issuer,
+    completionDate: certification.completionDateKey
+      ? t(certification.completionDateKey)
+      : certification.completionDate,
+  }))
 
   return (
     <motion.section
@@ -26,7 +38,7 @@ function CertificationsSection() {
         />
 
         <div className="grid gap-5 md:grid-cols-2">
-          {certifications.map((certification) => (
+          {translatedCertifications.map((certification) => (
             <article
               key={certification.title}
               className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a1a2e]"
@@ -48,19 +60,21 @@ function CertificationsSection() {
                   aria-label={t('certifications.openPreview', {
                     title: certification.title,
                   })}
-                  className="block border-b border-white/[0.08] bg-[#071426] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-300"
+                  className="block border-b border-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-300"
                 >
-                  <img
-                    src={certification.image}
-                    alt={
-                      certification.imageAlt ??
-                      t('certifications.imageAlt', {
-                        title: certification.title,
-                      })
-                    }
-                    loading="lazy"
-                    className="aspect-[16/9] w-full object-contain"
-                  />
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <img
+                      src={certification.image}
+                      alt={
+                        certification.imageAlt ??
+                        t('certifications.imageAlt', {
+                          title: certification.title,
+                        })
+                      }
+                      loading="lazy"
+                      className="absolute left-1/2 top-1/2 h-[177.78%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-90"
+                    />
+                  </div>
                 </a>
               ) : (
                 <div
@@ -122,7 +136,8 @@ function CertificationsSection() {
                         </dd>
                       </div>
                     )}
-                    {certification.completionDate && (
+                    {(certification.completionDate ||
+                      certification.completionDateKey) && (
                       <div>
                         <dt className="text-xs text-slate-400">
                           {t('certifications.completionDate')}

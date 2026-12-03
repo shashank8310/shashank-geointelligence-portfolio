@@ -102,18 +102,24 @@ The verified resume PDF is available at
 `public/resume/Shashank_Hattalageri_Resume.pdf` and is served at
 `/resume/Shashank_Hattalageri_Resume.pdf`. The homepage's existing Resume section
 embeds a PDF preview and provides actions to open the PDF in a new tab or
-download it. `VITE_RESUME_PDF_PATH` is optional and can override the default site
-path if the PDF is moved.
+download it. It is generated from
+`public/resume/Shashank_Hattalageri_Resume_ATS 12(1).docx`, which is retained as
+the source document. `VITE_RESUME_PDF_PATH` is optional and can override the
+default site path if the PDF is moved.
 
 ## Certificates
 
 The Certifications section includes previews and view/download actions for
-these bundled certificate PDFs:
+these bundled certificate files:
 
 - GraphGeo Certificate of Internship — `public/certificates/graphgeo-internship-certificate.pdf`
 - Esri — Getting Started with Spatial Analysis — `public/certificates/esri-spatial-analysis-certificate.pdf`
+- Earth Sessions — Python for Earth Data — `public/certificates/Attendance_Certificate_Corrected_Name.pdf`
+- National Space Day 2024 — Poster Presentation Competition — `public/certificates/national_space_day_certificate_transparent.png`
 
-Both PDFs are served from `/certificates/` using their matching filenames.
+The certificate PDFs are previewed in the section and served from
+`/certificates/` using their matching filenames. The National Space Day PNG
+retains its transparency and opens at its original resolution.
 
 ## Languages
 
